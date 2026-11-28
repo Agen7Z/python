@@ -82,7 +82,7 @@ class TestSettings:
         with patch.dict(os.environ, env_vars, clear=True):
             with pytest.raises(ValidationError) as exc_info:
                 Settings()
-            assert "SERPER_API_KEY must be set" in str(exc_info.value)
+            assert "SERPER_API_KEY must be set to a valid API key" in str(exc_info.value)
 
     def test_export_dir_created(self, tmp_path):
         """Test that export directory is created if it doesn't exist."""
